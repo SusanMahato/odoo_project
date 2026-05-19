@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_expense_home_form" model="ir.ui.view">
+            <field name="name">expense.home.form</field>
+            <field name="model">expense.home</field>
+            <field name="arch" type="xml">
+                <form string="Expense Tracker" create="false" delete="false">
+                    <header>
+                        <button name="action_load"
+                                string="🔄 Refresh"
+                                type="object"
+                                class="btn-secondary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h2>Expense Tracker — Overview</h2>
+                        </div>
+
+                        <!-- Stat Buttons -->
+                        <div class="o_field_widget o_stat_buttons">
+                            <button class="o_stat_button" type="object"
+                                    name="action_load" icon="fa-money">
+                                <div class="o_stat_info">
+                                    <field name="total_all_time" class="o_stat_value"/>
+                                    <span class="o_stat_text">Total (All Time)</span>
+                                </div>
+                            </button>
+                            <button class="o_stat_button" type="object"
+                                    name="action_load" icon="fa-calendar">
+                                <div class="o_stat_info">
+                                    <field name="total_this_month" class="o_stat_value"/>
+                                    <span class="o_stat_text">This Month</span>
+                                </div>
+                            </button>
+                            <button class="o_stat_button" type="object"
+                                    name="action_load" icon="fa-calendar-o">
+                                <div class="o_stat_info">
+                                    <field name="total_this_week" class="o_stat_value"/>
+                                    <span class="o_stat_text">This Week</span>
+                                </div>
+                            </button>
+                            <button class="o_stat_button" type="object"
+                                    name="action_load" icon="fa-sun-o">
+                                <div class="o_stat_info">
+                                    <field name="total_today" class="o_stat_value"/>
+                                    <span class="o_stat_text">Today</span>
+                                </div>
+                            </button>
+                            
+                            <button class="o_stat_button" type="object"
+                                    name="action_load" icon="fa-list">
+                                <div class="o_stat_info">
+                                    <field name="total_records" class="o_stat_value"/>
+                                    <span class="o_stat_text">Total Records</span>
+                                </div>
+                            </button>
+                            <button class="o_stat_button" type="object"
+                                    name="action_load" icon="fa-group">
+                                <div class="o_stat_info">
+                                    <field name="total_group_expenses" class="o_stat_value"/>
+                                    <span class="o_stat_text">Group Expenses</span>
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- Top Spender -->
+                        <group string="Top Spender">
+                            <group>
+                                <field name="top_spender_name"/>
+                                <field name="top_spender_amount"/>
+                            </group>
+                        </group>
+
+                        <separator string="Recent Expenses (Last 10)"/>
+
+                        <field name="recent_line_ids" readonly="1">
+                            <list string="Recent Expenses">
+                                <field name="spent_by"/>
+                                <field name="description"/>
+                                <field name="amount" sum="Total"/>
+                                <field name="date"/>
+                                <field name="category"/>
+                            </list>
+                        </field>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_expense_home_server" model="ir.actions.server">
+            <field name="name">Expense Tracker</field>
+            <field name="model_id" ref="model_expense_home"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_open_dashboard()</field>
+        </record>
+
+    </data>
+</odoo>
