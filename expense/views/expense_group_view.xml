@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- List View -->
+        <record id="view_expense_group_list" model="ir.ui.view">
+            <field name="name">expense.group.list</field>
+            <field name="model">expense.group</field>
+            <field name="arch" type="xml">
+                <list string="Group Expenses">
+                    <field name="name"/>
+                    <field name="paid_by"/>
+                    <field name="amount" sum="Total"/>
+                    <field name="date"/>
+                    <field name="category"/>
+                    <field name="remaining"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_expense_group_form" model="ir.ui.view">
+            <field name="name">expense.group.form</field>
+            <field name="model">expense.group</field>
+            <field name="arch" type="xml">
+                <form string="Group Expense">
+                    <header>
+                        <button name="action_calculate_splits"
+                                string="1. Calculate Equal Split"
+                                type="object"
+                                class="btn-secondary"
+                                invisible="state == 'confirmed'"/>
+                        <button name="action_redistribute"
+                                string="2. Redistribute"
+                                type="object"
+                                class="btn-secondary"
+                                invisible="state == 'confirmed'"/>
+                        <button name="action_confirm"
+                                string="3. Confirm Split"
+                                type="object"
+                                class="oe_highlight"
+                                invisible="state == 'confirmed'"/>
+                        <button name="action_reset_draft"
+                                string="Reset to Draft"
+                                type="object"
+                                class="btn-secondary"
+                                invisible="state == 'draft'"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,confirmed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h2>
+                                <field name="name" placeholder="e.g. Team Lunch"
+                                       readonly="state == 'confirmed'"/>
+                            </h2>
+                        </div>
+
+                        <group>
+                            <group string="Expense Info">
+                                <field name="paid_by"
+                                       readonly="state == 'confirmed'"/>
+                                <field name="amount"
+                                       readonly="state == 'confirmed'"/>
+                                <field name="date"
+                                       readonly="state == 'confirmed'"/>
+                                <field name="category"
+                                       readonly="state == 'confirmed'"/>
+                            </group>
+                            <group string="Split Info">
+                                <field name="split_user_ids"
+                                       widget="many2many_tags"
+                                       readonly="state == 'confirmed'"/>
+                                <field name="total_assigned"/>
+                                <field name="remaining"
+                                       decoration-danger="remaining != 0"
+                                       decoration-success="remaining == 0"/>
+                            </group>
+                        </group>
+
+                        <separator string="Split Details — Lock a person to fix their amount, then click Redistribute"/>
+
+                        <field name="split_line_ids"
+                               readonly="state == 'confirmed'">
+                            <list editable="bottom">
+                                <field name="user_id"/>
+                                <field name="share_amount"/>
+                                <field name="is_locked" string="🔒 Lock"/>
+                                <field name="is_settled" string="✅ Settled"/>
+                                <field name="status"/>
+                            </list>
+                        </field>
+
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_expense_group" model="ir.actions.act_window">
+            <field name="name">Group Expenses</field>
+            <field name="res_model">expense.group</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first group expense!
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_expense_group"
+                  name="Group Expenses"
+                  parent="menu_root_final"
+                  action="action_expense_group"
+                  sequence="10"/>
+
+    </data>
+</odoo>
