@@ -1,2 +1,10 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_expense_expense,expense.expense,model_expense_expense,base.group_user,1,1,1,1
+access_expense_dashboard,expense.dashboard,model_expense_dashboard,base.group_user,1,1,1,1
+access_expense_dashboard_line,expense.dashboard.line,model_expense_dashboard_line,base.group_user,1,1,1,1
+access_expense_group,expense.group,model_expense_group,base.group_user,1,1,1,1
+access_expense_group_split,expense.group.split,model_expense_group_split,base.group_user,1,1,1,1
+access_expense_profile,expense.profile,model_expense_profile,base.group_user,1,1,1,1
+access_expense_profile_category,expense.profile.category,model_expense_profile_category,base.group_user,1,1,1,1
+access_expense_home,expense.home,model_expense_home,base.group_user,1,1,1,1
+access_expense_home_line,expense.home.line,model_expense_home_line,base.group_user,1,1,1,1
