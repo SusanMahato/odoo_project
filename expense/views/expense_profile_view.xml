@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- List View -->
+        <record id="view_expense_profile_list" model="ir.ui.view">
+            <field name="name">expense.profile.list</field>
+            <field name="model">expense.profile</field>
+            <field name="arch" type="xml">
+                <list string="User Profiles">
+                    <field name="name"/>
+                    <field name="total_expenses"/>
+                    <field name="total_spent"/>
+                    <field name="spent_this_month"/>
+                    <field name="spent_this_year"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_expense_profile_form" model="ir.ui.view">
+            <field name="name">expense.profile.form</field>
+            <field name="model">expense.profile</field>
+            <field name="arch" type="xml">
+                <form string="User Profile">
+                    <header>
+                        <button name="action_refresh"
+                                string="🔄 Refresh Category Breakdown"
+                                type="object"
+                                class="btn-secondary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h2>
+                                <field name="user_id" placeholder="Select ..."/>
+                            </h2>
+                        </div>
+
+                        <group string="Spending Summary">
+                            <group>
+                                <field name="total_spent"/>
+                                <field name="total_expenses"/>
+                            </group>
+                            <group>
+                                <field name="spent_today"/>
+                                <field name="spent_this_week"/>
+                                <field name="spent_this_month"/>
+                                <field name="spent_this_year"/>
+                            </group>
+                        </group>
+
+                        <separator string="Breakdown by Category — Click Refresh to update"/>
+
+                        <field name="category_line_ids" readonly="1">
+                            <list string="By Category">
+                                <field name="category_name"/>
+                                <field name="total_amount"/>
+                            </list>
+                        </field>
+
+                        <separator string="Recent Expenses (Last 10)"/>
+
+                        <field name="recent_expense_ids" readonly="1">
+                            <list string="Recent Expenses">
+                                <field name="name" string="Description"/>
+                                <field name="amount"/>
+                                <field name="date"/>
+                                <field name="category"/>
+                            </list>
+                        </field>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_expense_profile" model="ir.actions.act_window">
+            <field name="name">User Profiles</field>
+            <field name="res_model">expense.profile</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a profile for an employee to track their spending.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_expense_profile"
+                  name="User Profiles"
+                  parent="menu_root_final"
+                  action="action_expense_profile"
+                  sequence="15"/>
+
+    </data>
+</odoo>
