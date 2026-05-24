@@ -26,4 +26,3 @@ class ExpenseExpense(models.Model):
         ('travel', 'Travel & Tourism'),
         ('other', 'Other'),
     ], string='Category', default='other')
-
