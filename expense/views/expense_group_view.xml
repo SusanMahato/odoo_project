@@ -57,6 +57,24 @@
                             </h2>
                         </div>
 
+                        <!-- Bill Upload and Scan Section -->
+                        <group string="📸 Bill Scanner">
+                            <group>
+                                <field name="bill_image" widget="image" class="oe_avatar" options="{'size': [150, 150]}"/>
+                                <field name="bill_image_filename" invisible="1"/>
+                            </group>
+                            <group>
+                                <div invisible="not bill_image">
+                                    <button name="action_scan_bill" 
+                                            string="🔍 Scan Bill" 
+                                            type="object" 
+                                            class="btn-primary"
+                                            help="Click to scan the uploaded bill and auto-fill fields"/>
+                                    <p class="text-muted">Upload a bill image, then click Scan Bill to auto-fill the fields below.</p>
+                                </div>
+                            </group>
+                        </group>
+
                         <group>
                             <group string="Expense Info">
                                 <field name="paid_by"
